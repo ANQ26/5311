@@ -1,0 +1,43 @@
+# 基于边缘计算的数字孪生校园能耗优化系统
+# Python依赖包列表
+
+# 核心数据处理
+numpy>=1.21.0
+pandas>=1.3.0
+scipy>=1.7.0
+
+# 数据采集和通信
+paho-mqtt>=1.6.0
+requests>=2.26.0
+pymodbus>=2.5.0
+
+# 数据存储
+sqlalchemy>=1.4.0
+sqlite3  # Python标准库
+# psycopg2-binary>=2.9.0  # 如需PostgreSQL支持
+
+# 机器学习和边缘计算
+scikit-learn>=1.0.0
+# tensorflow>=2.8.0  # 如需TensorFlow支持
+# onnxruntime>=1.10.0  # 如需ONNX模型推理
+
+# 配置和日志
+pyyaml>=6.0
+python-dotenv>=0.19.0
+
+# 数据可视化（用于开发和调试）
+matplotlib>=3.4.0
+# plotly>=5.5.0  # 如需交互式图表
+
+# 时间序列处理
+# prophet>=1.0.0  # 如需Facebook Prophet预测
+# statsmodels>=0.12.0  # 如需统计模型
+
+# 边缘计算优化
+# numba>=0.55.0  # 如需JIT编译优化
+
+# 开发和测试
+pytest>=6.2.0
+pytest-cov>=3.0.0
+black>=21.0.0  # 代码格式化
+flake8>=4.0.0  # 代码检查
