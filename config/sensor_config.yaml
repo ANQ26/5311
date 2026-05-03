@@ -1,0 +1,136 @@
+# 传感器配置文件
+# 包含校园内所有传感器的配置信息
+
+# 全局配置
+global:
+  collection_interval: 30  # 数据采集间隔（秒）
+  data_format: "json"      # 数据格式
+  log_level: "INFO"        # 日志级别
+
+# 传感器类型配置
+sensor_types:
+  electricity:
+    name: "电力传感器"
+    unit: "kW"
+    data_points: ["voltage", "current", "power", "energy"]
+  water:
+    name: "水表传感器"
+    unit: "m³"
+    data_points: ["flow_rate", "total_volume", "pressure"]
+  gas:
+    name: "燃气传感器"
+    unit: "m³"
+    data_points: ["flow_rate", "total_volume"]
+  temperature:
+    name: "温度传感器"
+    unit: "°C"
+    data_points: ["temperature"]
+  humidity:
+    name: "湿度传感器"
+    unit: "%"
+    data_points: ["humidity"]
+  occupancy:
+    name: "人员 occupancy 传感器"
+    unit: "count"
+    data_points: ["people_count"]
+
+# 校园建筑配置
+buildings:
+  - id: "bldg_001"
+    name: "教学楼A座"
+    location: "校园北区"
+    floors: 5
+    sensors:
+      - id: "sensor_001"
+        type: "electricity"
+        location: "1层配电室"
+        ip_address: "192.168.1.101"
+        port: 502
+        protocol: "modbus"
+        
+      - id: "sensor_002"
+        type: "water"
+        location: "1层水泵房"
+        ip_address: "192.168.1.102"
+        port: 502
+        protocol: "modbus"
+        
+      - id: "sensor_003"
+        type: "temperature"
+        location: "3层教室301"
+        ip_address: "192.168.1.103"
+        port: 8080
+        protocol: "mqtt"
+        
+      - id: "sensor_004"
+        type: "humidity"
+        location: "3层教室301"
+        ip_address: "192.168.1.104"
+        port: 8080
+        protocol: "mqtt"
+        
+      - id: "sensor_005"
+        type: "occupancy"
+        location: "3层走廊"
+        ip_address: "192.168.1.105"
+        port: 8080
+        protocol: "mqtt"
+
+  - id: "bldg_002"
+    name: "图书馆"
+    location: "校园中心区"
+    floors: 8
+    sensors:
+      - id: "sensor_006"
+        type: "electricity"
+        location: "地下1层配电室"
+        ip_address: "192.168.1.201"
+        port: 502
+        protocol: "modbus"
+        
+      - id: "sensor_007"
+        type: "gas"
+        location: "1层厨房"
+        ip_address: "192.168.1.202"
+        port: 502
+        protocol: "modbus"
+        
+      - id: "sensor_008"
+        type: "temperature"
+        location: "5层阅览室"
+        ip_address: "192.168.1.203"
+        port: 8080
+        protocol: "mqtt"
+        
+      - id: "sensor_009"
+        type: "humidity"
+        location: "5层阅览室"
+        ip_address: "192.168.1.204"
+        port: 8080
+        protocol: "mqtt"
+
+  - id: "bldg_003"
+    name: "实验楼"
+    location: "校园南区"
+    floors: 10
+    sensors:
+      - id: "sensor_010"
+        type: "electricity"
+        location: "地下1层配电室"
+        ip_address: "192.168.1.301"
+        port: 502
+        protocol: "modbus"
+        
+      - id: "sensor_011"
+        type: "water"
+        location: "1层实验室"
+        ip_address: "192.168.1.302"
+        port: 502
+        protocol: "modbus"
+        
+      - id: "sensor_012"
+        type: "gas"
+        location: "8层化学实验室"
+        ip_address: "192.168.1.303"
+        port: 502
+        protocol: "modbus"

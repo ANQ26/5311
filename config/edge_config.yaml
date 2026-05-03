@@ -1,0 +1,69 @@
+# 边缘计算网关配置文件
+# 包含边缘计算节点的配置信息
+
+# 边缘网关基本信息
+edge_gateway:
+  id: "edge_gw_001"
+  name: "校园边缘计算网关"
+  location: "校园数据中心"
+  ip_address: "192.168.1.1"
+  
+# 数据预处理配置
+data_preprocessing:
+  # 异常检测配置
+  anomaly_detection:
+    enabled: true
+    method: "isolation_forest"  # 可选: isolation_forest, z_score, percentile
+    z_score_threshold: 3.0
+    percentile_threshold: 0.99
+    contamination: 0.01  # 异常数据比例估计
+    
+  # 数据清洗配置
+  data_cleaning:
+    enabled: true
+    handle_missing: "interpolate"  # 可选: drop, interpolate, fill
+    fill_value: 0.0
+    interpolate_method: "linear"
+    remove_duplicates: true
+    
+  # 数据聚合配置
+  data_aggregation:
+    enabled: true
+    methods: ["mean", "sum", "max", "min"]
+    time_windows: ["1min", "5min", "15min", "1hour"]
+    default_window: "5min"
+
+# 本地存储配置
+local_storage:
+  database: "sqlite"  # 可选: sqlite, postgresql
+  sqlite_path: "./data/edge_data.db"
+  retention_days: 7  # 本地数据保留天数
+  max_size_mb: 1024  # 本地存储最大大小（MB）
+
+# 云端同步配置
+cloud_sync:
+  enabled: true
+  server_url: "https://cloud-campus.example.com/api"
+  sync_interval: 60  # 同步间隔（秒）
+  batch_size: 100  # 每次同步的记录数
+  retry_attempts: 3  # 重试次数
+  retry_delay: 5  # 重试延迟（秒）
+  priority_data_types: ["electricity", "water", "gas"]  # 优先同步的数据类型
+
+# MQTT 连接配置
+mqtt:
+  broker: "192.168.1.100"
+  port: 1883
+  keepalive: 60
+  topic_prefix: "campus/sensors"
+  client_id: "edge_gateway_001"
+  username: ""
+  password: ""
+  qos: 1  # 服务质量等级
+
+# 边缘AI配置
+edge_ai:
+  enabled: false
+  model_path: "./models/edge_prediction_model.onnx"
+  inference_interval: 300  # 推理间隔（秒）
+  prediction_horizon: 24  # 预测小时数
